@@ -7,12 +7,12 @@
 
 Summary:	A Desktop Planetarium
 Name:		kstars
-Version:	3.8.4
+Version:	3.8.6
 Release:	1
 License:	GPLv2+
 Group:		Graphical desktop/KDE
 Url:		https://edu.kde.org/kstars
-Source0:	https://download.kde.org/%{stable}/%{name}/%{name}-%{version}.tar.xz
+Source0:	https://download.kde.org/%{stable}/%{name}/%{version}/%{name}-%{version}.tar.xz
 Source10:	%{name}.rpmlintrc
 
 BuildRequires:	xplanet >= %{xplanet_version}
