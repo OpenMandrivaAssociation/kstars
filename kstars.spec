@@ -15,7 +15,7 @@ Url:		https://edu.kde.org/kstars
 Source0:	https://download.kde.org/%{stable}/%{name}/%{version}/%{name}-%{version}.tar.xz
 Source10:	%{name}.rpmlintrc
 
-BuildRequires:	xplanet >= %{xplanet_version}
+Recommends:	xplanet >= %{xplanet_version}
 BuildRequires:	cmake(QJSON)
 BuildRequires:	cmake(ECM)
 BuildRequires:	cmake(Qt6Concurrent)
