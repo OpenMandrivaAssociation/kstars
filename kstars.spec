@@ -85,18 +85,21 @@ time. The display includes 130,000 stars, 13,000 deep-sky objects,all 8
 planets, the Sun and Moon, and thousands of comets and asteroids.
 
 %install -a
-# Translated info_url files get installed in the wrong place
-mv %{buildroot}/kstars/* %{buildroot}%{_datadir}/kstars/
-rmdir %{buildroot}/kstars
+# Older releases dropped translated info_url files in /kstars.
+# 3.8.6 installs them under %{_datadir}/kstars.
+if [ -d "%{buildroot}/kstars" ]; then
+	mv "%{buildroot}/kstars/"* "%{buildroot}%{_datadir}/kstars/"
+	rmdir "%{buildroot}/kstars"
+fi
 
 %files -f %{name}.lang
 %doc README.md README.ephemerides README.customize README.images README.planetmath README.timekeeping AUTHORS 
 %{_datadir}/applications/org.kde.kstars.desktop
 %{_bindir}/kstars
 %{_datadir}/metainfo/org.kde.kstars.appdata.xml
+%{_datadir}/dbus-1/services/org.kde.kstars.service
 %{_datadir}/config.kcfg/kstars.kcfg
 %{_iconsdir}/*/*/apps/kstars.*
-%{_libdir}/libhtmesh.a
 %{_datadir}/kstars
 %{_datadir}/sounds/*.ogg
 %{_datadir}/knotifications6/kstars.notifyrc
