@@ -4,6 +4,9 @@
 %define xplanet_version 1.2.1
 
 %global optflags %{optflags} -Wno-error=format-security
+# KStars Lite registers these types from C++. The QML files import them,
+# but they are not installable QML modules.
+%global __requires_exclude ^qml\\((KStarsLiteEnums|TelescopeLiteEnums)\\)$
 
 Summary:	A Desktop Planetarium
 Name:		kstars
